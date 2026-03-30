@@ -112,10 +112,10 @@ C:.
             output.tf
             user_data.sh
             variables.tf
-
-            
+```
+---            
 ### Module Resource Count
-
+```bash
 | Module | Purpose | Resources |
 |--------|---------|-----------|
 | **vpc** | Network infrastructure | 11 |
@@ -152,7 +152,8 @@ terraform --version
 git clone https://github.com/Ntseze-Nelvis/hsbc-gamma-3tier-image-platform.git
 cd hsbc-gamma-3tier-image-platform-main
 ```
-
+---
+---
 # Deploy Infrastructure
 ```bash
 # Initialize Terraform
@@ -171,7 +172,8 @@ terraform apply -auto-approve
 # View outputs
 terraform output
 ```
-
+---
+---
 # Expected Outputs
 ```bash
 alb_dns_name = "hsbc-gamma-dev-alb-50807543.eu-north-1.elb.amazonaws.com"
@@ -181,6 +183,8 @@ processed_bucket_arn = "arn:aws:s3:::hsbc-gamma-dev-processed-images"
 raw_bucket_arn = "arn:aws:s3:::hsbc-gamma-dev-raw-images"
 web_asg_name = "web-asg"
 ```
+---
+---
 # Test Your Application
 # Open your browser and navigate to:
 ```bash
@@ -192,7 +196,8 @@ Click "Choose Image" or drag & drop an image
 Wait 5-10 seconds for processing
 
 View processed images in the gallery
-
+---
+---
 # Verify Processing
 ```bash
 # Check raw bucket
@@ -207,6 +212,9 @@ aws s3 ls s3://hsbc-gamma-dev-processed-images/
 # medium-uuid.jpg
 # large-uuid.jpg
 ```
+---
+
+---
 
 ## 📊 Monitoring & Observability
 
@@ -219,7 +227,9 @@ aws logs tail /hsbc-gamma/app --since 1h --follow
 # Web tier logs (Apache)
 aws logs tail /hsbc-gamma/web --since 1h --follow
 ```
+---
 
+---
 # Check Auto Scaling Status
 ```bash
 # Web tier instances
@@ -230,6 +240,7 @@ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names app-asg
 ```
 ---
 
+---
 # Monitor ALB Health
 ```bash
 # Check target group health
@@ -246,6 +257,8 @@ aws s3api get-bucket-encryption --bucket hsbc-gamma-dev-raw-images
 # Expected: KMS encryption enabled
 ```
 ---
+
+---
 # Verify Public Access Block
 ```bash
 aws s3api get-public-access-block --bucket hsbc-gamma-dev-raw-images
@@ -257,6 +270,9 @@ aws ec2 describe-security-groups --group-names hsbc-gamma-dev-web-sg \
   --query 'SecurityGroups[0].IpPermissions'
 # Expected: Only port 80 from ALB security group
 ```
+---
+
+---
 # Sample Calculation (2 instances each tier)
 
 EC2:     4 × $8.76  = $35.04
@@ -282,6 +298,8 @@ aws elbv2 describe-load-balancers --names hsbc-gamma-dev-alb \
 # Test ALB endpoint
 curl -I http://$(terraform output -raw alb_dns_name)
 ```
+---
+---
 # Verify ALB is in active state
 # Ensure security group allows port 80 from 0.0.0.0/0
 # Check that web tier instances are healthy
@@ -320,7 +338,8 @@ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg
 # View scaling activities
 aws autoscaling describe-scaling-activities --auto-scaling-group-name web-asg
 ```
-
+---
+---
 # Clean UpClean Up
 ```bash
 # Destroy all infrastructure
@@ -398,7 +417,9 @@ watch -n 10 'aws elbv2 describe-target-health --target-group-arn $(aws elbv2 des
 # Network connectivity test
 curl -w "Connect: %{time_connect}s TTFB: %{time_starttransfer}s Total: %{time_total}s\n" -o /dev/null -s http://$(terraform output -raw alb_dns_name)
 ```
+---
 
+---
 
 # License
 ```bash
@@ -409,3 +430,5 @@ Owner : NTSEZE VOUFFO NELVIS
 Role	Responsibilities
 Solutions Architect	Architecture design, security compliance, system diagrams, trade-off analysis
 Cloud/DevOps Engineer	Infrastructure automation, CI/CD, deployment, monitoring setup
+```
+---
