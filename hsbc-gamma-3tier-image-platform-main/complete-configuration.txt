@@ -1,12 +1,12 @@
 COMPLETE TERRAFORM CONFIGURATION
-Generated on: Fri, Mar 13, 2026  2:40:16 PM
+Generated on: Mon, Mar 30, 2026  2:21:14 AM
 ================================================================================
 
 ROOT MODULE FILES
 ----------------------------------------
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/main.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/main.tf
 ================================================================================
 
 # vpc module root main.tf
@@ -86,7 +86,7 @@ module "monitoring" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/outputs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/outputs.tf
 ================================================================================
 
 output "raw_bucket_arn" {
@@ -115,7 +115,7 @@ output "app_asg_name" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/providers.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/providers.tf
 ================================================================================
 
 terraform {
@@ -129,17 +129,14 @@ terraform {
 
 # Configure the AWS Provider
 provider "aws" {
-  region  = "eu-north-1"
-  profile = "cloudreality"
+  region = "eu-north-1"
+  # profile = "cloudreality"
 }
 
-# Configure the AWS Provider for the default profile
-# This is used for the S3 backend to store the Terraform state file.
-# THIS IS EDUCATIONAL, C'EST UN MOIYEN DE VISUALISE
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/variables.tf
 ================================================================================
 
 # root module variables.tf
@@ -262,7 +259,7 @@ variable "ami_id" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/terraform.tfvars
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/terraform.tfvars
 ================================================================================
 
 ############################
@@ -353,7 +350,7 @@ MODULE: vpc
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/vpc/main.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/vpc/main.tf
 ================================================================================
 
 # create a vpc
@@ -473,7 +470,7 @@ resource "aws_route" "private-route" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/vpc/outputs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/vpc/outputs.tf
 ================================================================================
 
 # output for VPC ID
@@ -525,7 +522,7 @@ output "availability_zones" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/vpc/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/vpc/variables.tf
 ================================================================================
 
 variable "vpc_cidr" {
@@ -561,7 +558,7 @@ MODULE: security
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/security/iam.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/security/iam.tf
 ================================================================================
 
 # Add this at the top
@@ -686,7 +683,7 @@ resource "aws_iam_instance_profile" "app_profile" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/security/outputs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/security/outputs.tf
 ================================================================================
 
 output "alb_sg_id" {
@@ -731,7 +728,7 @@ output "app_role_name" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/security/sg.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/security/sg.tf
 ================================================================================
 
 # create security group for alb
@@ -815,7 +812,7 @@ resource "aws_security_group" "app_sg" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/security/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/security/variables.tf
 ================================================================================
 
 variable "vpc_id" {
@@ -848,7 +845,7 @@ MODULE: s3
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/s3/buckets.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/s3/buckets.tf
 ================================================================================
 
 # S3 Buckets for raw and processed images
@@ -898,7 +895,7 @@ resource "aws_s3_bucket_public_access_block" "processed" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/s3/kms.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/s3/kms.tf
 ================================================================================
 
 # KMS Key for S3 Buckets
@@ -981,7 +978,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "raw" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/s3/lifecycle.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/s3/lifecycle.tf
 ================================================================================
 
 # create lifecycle rule for raw bucket
@@ -1109,7 +1106,7 @@ resource "aws_s3_bucket_policy" "processed_policy" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/s3/outputs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/s3/outputs.tf
 ================================================================================
 
 output "raw_bucket_arn" {
@@ -1127,7 +1124,7 @@ output "kms_key_arn" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/s3/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/s3/variables.tf
 ================================================================================
 
 variable "project_name" {
@@ -1157,7 +1154,7 @@ MODULE: alb
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/alb/main.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/alb/main.tf
 ================================================================================
 
 resource "aws_lb" "this" {
@@ -1240,7 +1237,7 @@ resource "aws_lb_listener_rule" "app_rule" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/alb/outputs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/alb/outputs.tf
 ================================================================================
 
 output "alb_dns_name" {
@@ -1261,7 +1258,7 @@ output "alb_arn_suffix" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/alb/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/alb/variables.tf
 ================================================================================
 
 variable "name" {
@@ -1293,7 +1290,7 @@ MODULE: web
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/web/asg.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/web/asg.tf
 ================================================================================
 
 resource "aws_autoscaling_group" "web_asg" {
@@ -1319,7 +1316,7 @@ resource "aws_autoscaling_group" "web_asg" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/web/launch_template.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/web/launch_template.tf
 ================================================================================
 
 resource "aws_launch_template" "web_lt" {
@@ -1343,7 +1340,7 @@ resource "aws_launch_template" "web_lt" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/web/output.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/web/output.tf
 ================================================================================
 
 output "web_asg_name" {
@@ -1353,7 +1350,7 @@ output "web_asg_name" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/web/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/web/variables.tf
 ================================================================================
 
 variable "ami_id" {
@@ -1387,7 +1384,7 @@ variable "target_group_arn" {
 
 
 ----------------------------------------
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/web/user_data.sh
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/web/user_data.sh
 ----------------------------------------
 
 #!/bin/bash
@@ -1566,7 +1563,7 @@ MODULE: app
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/app/asg.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/app/asg.tf
 ================================================================================
 
 resource "aws_autoscaling_group" "app_asg" {
@@ -1594,7 +1591,7 @@ resource "aws_autoscaling_group" "app_asg" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/app/launch_template.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/app/launch_template.tf
 ================================================================================
 
 resource "aws_launch_template" "app_lt" {
@@ -1624,7 +1621,7 @@ resource "aws_launch_template" "app_lt" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/app/outputs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/app/outputs.tf
 ================================================================================
 
 output "app_asg_name" {
@@ -1635,7 +1632,7 @@ output "app_asg_name" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/app/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/app/variables.tf
 ================================================================================
 
 variable "ami_id" {
@@ -1681,7 +1678,7 @@ variable "target_group_arn" {
 
 
 ----------------------------------------
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/app/user_data.sh
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/app/user_data.sh
 ----------------------------------------
 
 #!/bin/bash
@@ -1945,7 +1942,7 @@ MODULE: monitoring
 ================================================================================
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/monitoring/alarms.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/monitoring/alarms.tf
 ================================================================================
 
 resource "aws_cloudwatch_metric_alarm" "alb_latency" {
@@ -1966,7 +1963,7 @@ resource "aws_cloudwatch_metric_alarm" "alb_latency" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/monitoring/cloudwatch.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/monitoring/cloudwatch.tf
 ================================================================================
 
 # Web Tier CPU Alarm
@@ -2004,7 +2001,7 @@ resource "aws_cloudwatch_metric_alarm" "app_cpu_high" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/monitoring/logs.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/monitoring/logs.tf
 ================================================================================
 
 resource "aws_cloudwatch_log_group" "web" {
@@ -2050,7 +2047,7 @@ resource "aws_cloudwatch_log_group" "app" {
 
 
 ================================================================================
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/monitoring/variables.tf
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/monitoring/variables.tf
 ================================================================================
 
 variable "alb_arn_suffix" {
@@ -2070,7 +2067,7 @@ variable "app_asg_name" {
 
 
 ----------------------------------------
-FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/terraform/end-to-end-3tier-app-deployment/terraform-3tier-image-platform/modules/monitoring/user_data.sh
+FILE: /c/Users/NTSEZE NELVIS/Desktop/my_Devops-projects/Github-projects/hsbc-gamma-3tier-image-platform/hsbc-gamma-3tier-image-platform-main/modules/monitoring/user_data.sh
 ----------------------------------------
 
 # Install CloudWatch Agent (EC2 user_data.sh)
