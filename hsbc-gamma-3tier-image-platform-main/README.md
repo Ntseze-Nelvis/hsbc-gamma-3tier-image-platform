@@ -1,285 +1,179 @@
 #!/bin/bash
 
 # ============================================================================
-# HSBC-gamma-dev README Generator
+# HSBC-gamma-dev README Generator - GitHub Optimized
 # ============================================================================
-# Generates complete project documentation with structure and implementation guide
+# Generates professional GitHub README.md with proper formatting
 # ============================================================================
 
 cat > README.md << 'EOF'
-#  HSBC-gamma-dev: Production-Grade 3-Tier Image Processing Platform
+# 🚀 HSBC-gamma-dev: Production-Grade 3-Tier Image Processing Platform
 
-##  Complete Implementation Guide
+> A secure, scalable, and highly available image processing platform built on AWS with Terraform
 
-This guide provides step-by-step instructions to deploy a **secure, scalable, 3-tier image processing platform** on AWS using Terraform. The architecture separates concerns into Web, App, and Storage tiers with proper network isolation, encryption, and auto-scaling.
+[![Terraform](https://img.shields.io/badge/Terraform-1.0+-623CE4?logo=terraform)](https://www.terraform.io/)
+[![AWS](https://img.shields.io/badge/AWS-Architecture-FF9900?logo=amazonaws)](https://aws.amazon.com/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+---
+
+## 📋 Overview
+
+This project implements a **production-grade 3-tier image processing platform** on AWS using Infrastructure as Code (IaC) with Terraform. Users can upload images through a web interface, which are then automatically processed (resized into multiple versions) and stored securely in encrypted S3 buckets.
+
+### Key Features
+
+- ✅ **53 Terraform resources** deployed in AWS
+- ✅ **Multi-AZ high availability** across eu-north-1a and eu-north-1b
+- ✅ **Auto-scaling** (1-3 instances per tier based on CPU utilization)
+- ✅ **KMS encryption** for all S3 data at rest
+- ✅ **Least privilege IAM** with instance profiles (no access keys on EC2)
+- ✅ **Path-based routing** with Application Load Balancer
+- ✅ **Complete observability** with CloudWatch logs and alarms
+- ✅ **Self-healing architecture** with health checks
 
 ---
 
 ## 📂 Project Structure
+```bash
+C:.
+│   .gitignore
+│   .gitlab-ci.yml
+│   .terraform.lock.hcl
+│   complete-configuration.txt
+│   elbv2 describe-target-groups _
+│   elbv2 describe-target-groups 
+│   main.tf
+│   outputs.tf
+│   print_project.sh
+│   project_tracker.sh
+│   providers.tf
+│   README.md
+│   terraform.tfstate
+│   terraform.tfstate.backup
+│   terraform.tfvars
+│   variables.tf
+│
+├───.terraform
+│   ├───modules
+│   │       modules.json
+│   │
+│   └───providers
+│       └───registry.terraform.io
+│           └───hashicorp
+│               └───aws
+│                   └───6.31.0
+│                       └───windows_amd64
+│                               LICENSE.txt
+│                               terraform-provider-aws_v6.31.0_x5.exe
+│
+└───modules
+    ├───alb
+    │       main.tf
+    │       outputs.tf
+    │       variables.tf
+    │
+    ├───app
+    │       asg.tf
+    │       launch_template.tf
+    │       outputs.tf
+    │       user_data.sh
+    │       variables.tf
+    │
+    ├───monitoring
+    │       alarms.tf
+    │       cloudwatch.tf
+    │       logs.tf
+    │       user_data.sh
+    │       variables.tf
+    │
+    ├───s3
+    │       buckets.tf
+    │       kms.tf
+    │       lifecycle.tf
+    │       outputs.tf
+    │       test-upload.html
+    │       variables.tf
+    │
+    ├───security
+    │       iam.tf
+    │       outputs.tf
+    │       sg.tf
+    │       variables.tf
+    │
+    ├───vpc
+    │       main.tf
+    │       outputs.tf
+    │       variables.tf
+    │
+    └───web
+            asg.tf
+            launch_template.tf
+            output.tf
+            user_data.sh
+            variables.tf
 
+            
+### Module Resource Count
+
+| Module | Purpose | Resources |
+|--------|---------|-----------|
+| **vpc** | Network infrastructure | 11 |
+| **security** | Security controls | 12 |
+| **s3** | Storage layer | 9 |
+| **alb** | Load balancing | 4 |
+| **web** | Frontend tier | 3 |
+| **app** | Backend tier | 3 |
+| **monitoring** | Observability | 7 |
+| **Total** | | **53** |
 ```
-hsbc-gamma-3tier-image-platform-main/
-│
-├── 📄 .gitignore # Git ignore rules
-├── 📄 .gitlab-ci.yml # GitLab CI/CD pipeline config
-├── 📄 .terraform.lock.hcl # Terraform dependency lock file
-├── 📄 complete-configuration.txt # Complete Terraform config backup
-├── 📄 main.tf # Root Terraform configuration
-├── 📄 outputs.tf # Terraform output definitions
-├── 📄 print_project.sh # Project information script
-├── 📄 project_tracker.sh # Project tracking utility
-├── 📄 providers.tf # AWS provider configuration
-├── 📄 README.md # Project documentation
-├── 📄 terraform.tfstate # Terraform state file
-├── 📄 terraform.tfstate.backup # Terraform state backup
-├── 📄 terraform.tfvars # Environment variables
-├── 📄 variables.tf # Input variable definitions
-│
-├── 📁 .terraform/ # Terraform working directory
-│ ├── 📁 modules/ # Cached modules
-│ │ └── 📄 modules.json # Module metadata
-│ │
-│ └── 📁 providers/ # Provider plugins
-│ └── 📁 registry.terraform.io/
-│ └── 📁 hashicorp/
-│ └── 📁 aws/
-│ └── 📁 6.31.0/
-│ └── 📁 windows_amd64/
-│ ├── 📄 LICENSE.txt
-│ └── 📄 terraform-provider-aws_v6.31.0_x5.exe
-│
-└── 📁 modules/ # Reusable Terraform modules
-│
-├── 📁 alb/ # Application Load Balancer module
-│ ├── 📄 main.tf # ALB, target groups, listeners
-│ ├── 📄 outputs.tf # ALB outputs (DNS, ARNs)
-│ └── 📄 variables.tf # ALB input variables
-│
-├── 📁 app/ # App Tier module (backend)
-│ ├── 📄 asg.tf # Auto Scaling Group configuration
-│ ├── 📄 launch_template.tf # EC2 launch template
-│ ├── 📄 outputs.tf # App tier outputs
-│ ├── 📄 user_data.sh # Bootstrap script for Flask API
-│ └── 📄 variables.tf # App tier variables
-│
-├── 📁 monitoring/ # CloudWatch monitoring module
-│ ├── 📄 alarms.tf # CloudWatch alarms
-│ ├── 📄 cloudwatch.tf # CloudWatch metrics
-│ ├── 📄 logs.tf # CloudWatch log groups
-│ ├── 📄 user_data.sh # CloudWatch agent config
-│ └── 📄 variables.tf # Monitoring variables
-│
-├── 📁 s3/ # S3 Storage module
-│ ├── 📄 buckets.tf # S3 bucket resources
-│ ├── 📄 kms.tf # KMS key configuration
-│ ├── 📄 lifecycle.tf # Lifecycle rules & policies
-│ ├── 📄 outputs.tf # S3 outputs (ARNs)
-│ ├── 📄 test-upload.html # Test upload page
-│ └── 📄 variables.tf # S3 variables
-│
-├── 📁 security/ # Security module
-│ ├── 📄 iam.tf # IAM roles & instance profiles
-│ ├── 📄 outputs.tf # Security outputs (SG IDs)
-│ ├── 📄 sg.tf # Security groups
-│ └── 📄 variables.tf # Security variables
-│
-├── 📁 vpc/ # VPC Networking module
-│ ├── 📄 main.tf # VPC, subnets, NAT, IGW
-│ ├── 📄 outputs.tf # VPC outputs (IDs)
-│ └── 📄 variables.tf # VPC variables
-│
-└── 📁 web/ # Web Tier module (frontend)
-├── 📄 asg.tf # Auto Scaling Group configuration
-├── 📄 launch_template.tf # EC2 launch template
-├── 📄 output.tf # Web tier outputs
-├── 📄 user_data.sh # Bootstrap script for web server
-└── 📄 variables.tf # Web tier variables
-```
+---
+
+##  Architecture Diagram
 
 
-### Module Descriptions
 
-| Module | Purpose | Key Resources | Resource Count |
-|--------|---------|---------------|----------------|
-| **vpc** | Network infrastructure | VPC, Subnets (4), IGW, NAT Gateway, Route Tables | 11 |
-| **security** | Security controls | Security Groups (3), IAM Roles (2), Instance Profiles (2), Policies | 12 |
-| **s3** | Storage layer | S3 Buckets (2), KMS Key, Lifecycle Rules, Bucket Policies | 9 |
-| **alb** | Load balancing | Application Load Balancer, Target Groups (2), Listener, Rule | 4 |
-| **web** | Frontend tier | Launch Template, Auto Scaling Group | 3 |
-| **app** | Backend tier | Launch Template, Auto Scaling Group | 3 |
-| **monitoring** | Observability | CloudWatch Log Groups (2), Alarms (3) | 7 |
-| **Total** | | | **53** |
 
 ---
 
-##  Project Objectives
+## 🚀 Quick Start
 
-By the end of this guide, you will have:
-
- **53+ Terraform resources** deployed in AWS  
- **Fully functional 3-tier architecture** with network isolation  
- **Auto-scaling** across multiple Availability Zones  
- **KMS encryption** for all S3 data  
- **Least privilege IAM** with instance profiles  
- **Path-based routing** with Application Load Balancer  
- **Comprehensive monitoring** with CloudWatch
-
----
-
-##  Prerequisites
-
-### 1. AWS Account Setup
+### Prerequisites
 
 ```bash
-# Install AWS CLI
-# Download from: https://aws.amazon.com/cli/
-
-# Configure AWS credentials
+# AWS CLI installed and configured
 aws configure
-# Enter:
-# AWS Access Key ID: [your-access-key]
-# AWS Secret Access Key: [your-secret-key]
-# Default region name: eu-north-1
-# Default output format: json
+# Enter your credentials and region: eu-north-1
 
-# Verify configuration
-aws sts get-caller-identity
-
-# Optional: Create a named profile for Terraform
-aws configure --profile terraform
-```
-
-
-# Terraform installation
-# Download Terraform v1.0+
-# https://www.terraform.io/downloads
-```bash
-# Verify installation
+# Terraform v1.0+ installed
 terraform --version
 
-
-# Clone Repository
-git clone <your-repository-url>
+# Clone the repository
+git clone https://github.com/Ntseze-Nelvis/hsbc-gamma-3tier-image-platform.git
 cd hsbc-gamma-3tier-image-platform-main
-
-# Step 1: Configure Variables
-# ============================================
-# Global Settings
-# ============================================
-project_name = "hsbc-gamma-dev"
-environment  = "dev"
-aws_region   = "eu-north-1"
-
-# ============================================
-# Networking
-# ============================================
-vpc_cidr = "10.0.0.0/16"
-
-azs = [
-  "eu-north-1a",
-  "eu-north-1b"
-]
-
-public_subnets = [
-  "10.0.1.0/24",
-  "10.0.2.0/24"
-]
-
-private_subnets = [
-  "10.0.3.0/24",
-  "10.0.4.0/24"
-]
-
-# ============================================
-# Application Ports
-# ============================================
-web_port = 80
-app_port = 5000
-
-# ============================================
-# S3 Buckets
-# ============================================
-raw_images_bucket_name       = "hsbc-gamma-dev-raw-images"
-processed_images_bucket_name = "hsbc-gamma-dev-processed-images"
-
-# ============================================
-# EC2 Configuration
-# ============================================
-web_instance_type = "t3.micro"
-app_instance_type = "t3.micro"
-
-# ============================================
-# Auto Scaling
-# ============================================
-web_desired_capacity = 2
-web_min_size         = 1
-web_max_size         = 3
-
-app_desired_capacity = 2
-app_min_size         = 1
-app_max_size         = 3
-
-# ============================================
-# AMI ID (Amazon Linux 2023 in eu-north-1)
-# ============================================
-# Find latest with: aws ec2 describe-images --owners amazon --filters "Name=name,Values=al2023-ami-2023.*-x86_64" --query 'Images[*].[ImageId,CreationDate]' --output text | sort -k2 -r | head -1
-ami_id = "ami-0aaa636894689fa47"
 ```
----
----
 
-# Step 2: Initialize Terraform
-
-# Initialize Terraform (downloads providers)
+# Deploy Infrastructure
 ```bash
+# Initialize Terraform
 terraform init
 
-# Expected output:
-# Initializing modules...
-# Initializing provider plugins...
-# Terraform has been successfully initialized!
-```
-```bash
-# Step 3: fmt
-# Format Terraform code    
+# Format and validate configuration
 terraform fmt -recursive
-# Expected output:
-# All Terraform files are formatted correctly.
-```
-```bash
-# Step 4: Validate
-# Validate Terraform configuration
 terraform validate
-# Expected output:
-# Success! The configuration is valid.
-```
-```bash
-# Step 3: Review Infrastructure Plan
-bash
-# See what will be created
+
+# Review what will be created
 terraform plan
-```
-```bash
 
-# Expected output shows 53 resources to add:
-# Plan: 53 to add, 0 to change, 0 to destroy.
+# Deploy infrastructure
+terraform apply -auto-approve
+
+# View outputs
+terraform output
 ```
 
-# Step 6: Apply
-# Apply the Terraform configuration
+# Expected Outputs
 ```bash
-terraform apply "tfplan"
-# Expected output:
-# Terraform will perform the following actions:
-# [list of resources to be created]
-# Do you want to perform these actions? (yes/no): yes
-# Apply complete! Resources: 53 added, 0 changed, 0 destroyed.
-```
-# Expected output
-#Expected Outputs:
-```bash
-Outputs:
-
 alb_dns_name = "hsbc-gamma-dev-alb-50807543.eu-north-1.elb.amazonaws.com"
 app_asg_name = "app-asg"
 kms_key_arn = "arn:aws:kms:eu-north-1:211125430491:key/bb2beb00-4920-44e4-8ea6-6fb2a554b0e8"
@@ -287,29 +181,24 @@ processed_bucket_arn = "arn:aws:s3:::hsbc-gamma-dev-processed-images"
 raw_bucket_arn = "arn:aws:s3:::hsbc-gamma-dev-raw-images"
 web_asg_name = "web-asg"
 ```
-```bash
-# Step 7: Verify Deployment
-# Use AWS Console or CLI to verify resources
-# Example: Check VPC
-aws ec2 describe-vpcs --filters "Name=tag:Name,Values=hsbc
--gamma-dev-vpc"
-```
----
-
-# Step 5: Test Your Application
-# Access the ALB DNS name in a browser
+# Test Your Application
+# Open your browser and navigate to:
 ```bash
 http://hsbc-gamma-dev-alb-50807543.eu-north-1.elb.amazonaws.com
-
 ```
-[Image: Web Interface Screenshot - Add your screenshot here]
+Upload and Process an Image
+Click "Choose Image" or drag & drop an image
+
+Wait 5-10 seconds for processing
+
+View processed images in the gallery
 
 # Verify Processing
 ```bash
-# Check raw bucket for uploaded images
+# Check raw bucket
 aws s3 ls s3://hsbc-gamma-dev-raw-images/
 
-# Check processed bucket for processed versions
+# Check processed bucket
 aws s3 ls s3://hsbc-gamma-dev-processed-images/
 
 # Expected output shows:
@@ -318,27 +207,30 @@ aws s3 ls s3://hsbc-gamma-dev-processed-images/
 # medium-uuid.jpg
 # large-uuid.jpg
 ```
----
-# Step 6: Monitor Your Infrastructure
-# 6.1 View CloudWatch Logs
+
+## 📊 Monitoring & Observability
+
+### View CloudWatch Logs
+
 ```bash
-# View app tier logs
+# App tier logs (Flask API)
 aws logs tail /hsbc-gamma/app --since 1h --follow
 
-# View web tier logs
+# Web tier logs (Apache)
 aws logs tail /hsbc-gamma/web --since 1h --follow
 ```
-# 6.2 Check Auto Scaling Status
+
+# Check Auto Scaling Status
 ```bash
-# Check web tier instances
-aws autoscaling describe-auto-scaling-groups \
-  --auto-scaling-group-names web-asg
+# Web tier instances
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg
 
-# Check app tier instances
-aws autoscaling describe-auto-scaling-groups \
-  --auto-scaling-group-names app-asg
+# App tier instances
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names app-asg
+```
+---
 
-# 6.3 Monitor ALB Health
+# Monitor ALB Health
 ```bash
 # Check target group health
 aws elbv2 describe-target-health \
@@ -347,52 +239,89 @@ aws elbv2 describe-target-health \
     --query 'TargetGroups[0].TargetGroupArn' \
     --output text)
     ```
-    [Image: CloudWatch Dashboard Screenshot - Add your screenshot here]
-
-    # Step 7: Test Failure Scenarios
-    ```bash 
-    # Install stress tool on app instance
-aws ssm send-command \
-  --document-name "AWS-RunShellScript" \
-  --targets "Key=tag:Name,Values=app-asg-instance" \
-  --parameters 'commands=["sudo yum install -y stress", "sudo stress --cpu 4 --timeout 120"]'
-      ```
-      [Image: Auto Scaling Dashboard Screenshot - Add your screenshot here]
-
-      # Step 8: Security Validation
-      # 8.1 Verify S3 Encryption
-        ```bash
-        # Check bucket encryption
-aws s3api get-bucket-encryption \
-  --bucket hsbc-gamma-dev-raw-images
-
-# Expected output shows KMS encryption enabled
- ```
-
-# 8.2 Verify Public Access Block
-# Check public access block
+# Security Validation
+# Verify S3 Encryption
 ```bash
-aws s3api get-public-access-block \
-  --bucket hsbc-gamma-dev-raw-images
-
-# Expected output shows all blocks enabled
- ```
-
- # 8.3 Verify Security Groups
+aws s3api get-bucket-encryption --bucket hsbc-gamma-dev-raw-images
+# Expected: KMS encryption enabled
+```
+---
+# Verify Public Access Block
 ```bash
-# Check web tier security group (should only allow ALB)
-aws ec2 describe-security-groups \
-  --group-names hsbc-gamma-dev-web-sg \
+aws s3api get-public-access-block --bucket hsbc-gamma-dev-raw-images
+# Expected: All blocks enabled
+```
+# Verify Security Groups
+```bash
+aws ec2 describe-security-groups --group-names hsbc-gamma-dev-web-sg \
   --query 'SecurityGroups[0].IpPermissions'
-
 # Expected: Only port 80 from ALB security group
-   ```
-   # Step 9: View Architecture Diagram
-    ![Architecture Diagram](c:\Users\NTSEZE NELVIS\Desktop\Devops-Projects-space\HSBC-GAMMA-3TIER-APP.png)
-    ---
+```
+# Sample Calculation (2 instances each tier)
 
-#  Step 10: Clean Up Resources
-# To avoid ongoing charges, destroy all resources when done:
+EC2:     4 × $8.76  = $35.04
+ALB:     $0.0225/h × 730h = $16.43
+NAT:     $0.045/h × 730h = $32.85
+S3:      Estimated = $8.00
+KMS:     $1.00 + operations = $1.50
+CW:      Logs + metrics = $4.00
+Data:    Estimated = $15.00
+─────────────────────────────────
+Total:   $112.82/month
+
+# Troubleshooting
+# Issue 1: Can't Access Web UI
+```bash
+# Check ALB DNS
+terraform output alb_dns_name
+
+# Verify ALB is active
+aws elbv2 describe-load-balancers --names hsbc-gamma-dev-alb \
+  --query 'LoadBalancers[0].State.Code'
+
+# Test ALB endpoint
+curl -I http://$(terraform output -raw alb_dns_name)
+```
+# Verify ALB is in active state
+# Ensure security group allows port 80 from 0.0.0.0/0
+# Check that web tier instances are healthy
+
+# Issue 2: Image Upload Fails
+#Symptoms: Upload returns server error, image not processed
+#Diagnostic Commands:
+```bash
+# Check app tier logs for errors
+aws logs tail /hsbc-gamma/app --since 30m --filter-pattern "ERROR"
+
+# Verify target group health
+aws elbv2 describe-target-health \
+  --target-group-arn $(aws elbv2 describe-target-groups \
+    --names hsbc-gamma-dev-alb-app-tg \
+    --query 'TargetGroups[0].TargetGroupArn' \
+    --output text)
+    #Diagnostic Commands:
+```
+
+Common Solutions:
+
+* Restart Flask app on app tier instances
+
+* Verify IAM role has S3 permissions
+
+* Check S3 bucket policies allow app role access
+```bash
+# Issue 3: Instances Not Launching
+#Symptoms: Auto Scaling group shows 0 instances or desired capacity not met
+#Diagnostic Commands:
+
+# Check ASG status
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg
+
+# View scaling activities
+aws autoscaling describe-scaling-activities --auto-scaling-group-name web-asg
+```
+
+# Clean UpClean Up
 ```bash
 # Destroy all infrastructure
 terraform destroy -auto-approve
@@ -401,126 +330,82 @@ terraform destroy -auto-approve
 aws s3 ls | grep hsbc-gamma-dev
 aws ec2 describe-instances --filters "Name=tag:Name,Values=*hsbc*"
 aws elbv2 describe-load-balancers --names hsbc-gamma-dev-alb
-``` 
-
-# Cost Breakdown
----
-
-##  Cost Breakdown
-
-Understanding the cost implications of your infrastructure is crucial for budget planning and optimization. Below is a detailed breakdown of the monthly costs for this 3-tier architecture.
-
-| Service | Configuration | Estimated Monthly Cost | Cost Driver |
-|---------|--------------|----------------------|-------------|
-| **EC2 Instances** | 2-6 t3.micro instances | $15-45 | Auto-scaling based on CPU utilization |
-| **Application Load Balancer** | 1 ALB + 2 target groups | $20-25 | Hourly rate + LCU charges |
-| **NAT Gateway** | 1 NAT Gateway (always on) | $32-35 | $0.045/hour + data processing fees |
-| **S3 Storage** | Raw + Processed buckets | $5-15 | Storage tier + API requests |
-| **KMS** | Customer-managed key | $1-2 | $1/month/key + $0.03/10k requests |
-| **CloudWatch** | Logs + Metrics + Alarms | $3-5 | Log ingestion + custom metrics |
-| **Data Transfer** | Inbound/Outbound traffic | $10-20 | Internet egress costs |
-| **Total Estimated** | | **$86-147/month** | |
-
-###  Cost Optimization Tips
-
-| Optimization | Potential Savings | Implementation |
-|-------------|------------------|----------------|
-| **Switch to Graviton (t4g)** | 20% | Use ARM-based instances for better price/performance |
-| **Reserved Instances** | 40-60% | Commit to 1-year term for steady-state workloads |
-| **S3 Intelligent-Tiering** | 30-50% | Automatic tiering for unpredictable access patterns |
-| **CloudFront CDN** | 50% on egress | Cache images at edge locations |
-| **NAT Gateway Alternatives** | $20-30 | Use VPC endpoints for S3 to reduce NAT traffic |
-
-###  Sample Calculation (2 instances each tier)
-| Service | Configuration | Monthly Cost |
-|---------|--------------|----------------|
-EC2: 4 × $8.76 = $35.04
-ALB: $0.0225/h × 730h = $16.43
-NAT: $0.045/h × 730h = $32.85
-S3: Estimated = $8.00
-KMS: $1.00 + operations = $1.50
-CW: Logs + metrics = $4.00
-Data: Estimated = $15.00
-─────────────────────────────────
-Total: $112.82/month
-
-
-*[Image: Cost Explorer Dashboard - Add your cost visualization here]*
-
----
-
-##  Troubleshooting Guide
-
-### Issue 1: Can't Access Web UI
-
-**Symptoms:** Browser shows "Unable to connect" or connection timeout
-
-**Diagnostic Commands:**
-```bash
-# Check ALB DNS is correct
-terraform output alb_dns_name
-
-# Verify ALB is active
-aws elbv2 describe-load-balancers \
-  --names hsbc-gamma-dev-alb \
-  --query 'LoadBalancers[0].State.Code'
-
-# Check security groups
-aws ec2 describe-security-groups \
-  --group-names hsbc-gamma-dev-alb-sg \
-  --query 'SecurityGroups[0].IpPermissions'
-
-# Test ALB endpoint
-curl -I http://$(terraform output -raw alb_dns_name)
-
-# Expected: HTTP 200 OK
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg app-asg
 ```
----
-
----
-
-##  Support & Resources
-
-### Official Documentation
-
-| Resource | Link | Purpose |
-|----------|------|---------|
-| **Terraform AWS Provider** | [registry.terraform.io/providers/hashicorp/aws](https://registry.terraform.io/providers/hashicorp/aws/latest/docs) | Complete resource documentation with examples |
-| **AWS 3-Tier Architecture** | [aws.amazon.com/architecture/3-tier](https://aws.amazon.com/architecture/3-tier/) | Best practices and architectural patterns |
-| **IAM Instance Profiles** | [docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html) | EC2 IAM role configuration guide |
-| **Flask Documentation** | [flask.palletsprojects.com](https://flask.palletsprojects.com/) | Web framework reference and API |
-| **Pillow Documentation** | [pillow.readthedocs.io](https://pillow.readthedocs.io/) | Image processing library documentation |
-| **Auto Scaling Groups** | [docs.aws.amazon.com/autoscaling/ec2/userguide/](https://docs.aws.amazon.com/autoscaling/ec2/userguide/) | ASG configuration and best practices |
-| **Application Load Balancer** | [docs.aws.amazon.com/elasticloadbalancing/latest/application/](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/) | ALB features and troubleshooting |
-| **CloudWatch Logs** | [docs.aws.amazon.com/AmazonCloudWatch/latest/logs/](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/) | Logging and monitoring guide |
-| **AWS KMS** | [docs.aws.amazon.com/kms/latest/developerguide/](https://docs.aws.amazon.com/kms/latest/developerguide/) | Key management and encryption |
-
----
-
-### Useful Commands Reference
-
-#### Infrastructure Management Commands
-
+# Resources & Documentation
 ```bash
+Resources & Documentation
+Resource	Link
+Terraform AWS Provider	registry.terraform.io/providers/hashicorp/aws
+AWS 3-Tier Architecture	aws.amazon.com/architecture/3-tier
+IAM Instance Profiles	docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html
+Flask Documentation	flask.palletsprojects.com
+Pillow Documentation	pillow.readthedocs.io
+Auto Scaling Groups	docs.aws.amazon.com/autoscaling/ec2/userguide/
+Application Load Balancer	docs.aws.amazon.com/elasticloadbalancing/latest/application/
+```
+
 # Terraform Operations
-terraform init                                      # Initialize working directory
-terraform validate                                  # Validate configuration syntax
+```bash
+terraform init                                      # Initialize
+terraform validate                                  # Validate config
 terraform plan                                      # Preview changes
-terraform apply -auto-approve                       # Apply infrastructure changes
-terraform destroy -auto-approve                     # Destroy all resources
-terraform output                                    # View all output values
-terraform output -raw alb_dns_name                  # Get specific output as string
-terraform refresh                                   # Update state with real resources
-terraform state list                               # List all managed resources
-terraform state show aws_instance.example          # Show specific resource details
-terraform graph | dot -Tpng > graph.png            # Generate dependency graph
+terraform apply -auto-approve                       # Deploy
+terraform destroy -auto-approve                     # Destroy all
+terraform output                                    # View outputs
+terraform output -raw alb_dns_name                  # Get specific output
+terraform state list                                # List resources
+terraform state show aws_instance.example          # Show resource details
+terraform graph | dot -Tpng > graph.png            # Generate graph
 
-# State Management (Production)
-terraform state mv aws_instance.old aws_instance.new # Move resource in state
-terraform state rm aws_instance.to_remove           # Remove resource from state
-terraform import aws_instance.example i-12345678    # Import existing resource
+# State Management
+terraform state mv aws_instance.old aws_instance.new # Move resource
+terraform state rm aws_instance.to_remove           # Remove from state
+terraform import aws_instance.example i-12345678    # Import resource
+```
+# AWS CLI Commands
+```bash
+# Account & Identity
+aws sts get-caller-identity                        # Verify account
+
+# EC2 & Compute
+aws ec2 describe-instances --filters "Name=tag:Name,Values=*hsbc*"
+
+# Auto Scaling
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg
+aws autoscaling describe-scaling-activities --auto-scaling-group-name web-asg
+
+# Load Balancer
+aws elbv2 describe-load-balancers --names hsbc-gamma-dev-alb
+aws elbv2 describe-target-groups --names hsbc-gamma-dev-alb-web-tg
+
+# S3 Storage
+aws s3 ls s3://hsbc-gamma-dev-raw-images/ --recursive --summarize
+aws s3api get-bucket-encryption --bucket hsbc-gamma-dev-raw-images
+
+# CloudWatch
+aws logs tail /hsbc-gamma/app --since 1h --follow
+aws logs filter-log-events --log-group-name /hsbc-gamma/app --filter-pattern "ERROR"
+```
+# Monitoring & Debugging
+```bash
+# Real-time monitoring
+watch -n 5 'aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names web-asg --query "AutoScalingGroups[0].Instances[*].LifecycleState"'
+
+# Check ASG instances health
+watch -n 10 'aws elbv2 describe-target-health --target-group-arn $(aws elbv2 describe-target-groups --names hsbc-gamma-dev-alb-web-tg --query "TargetGroups[0].TargetGroupArn" --output text)'
+
+# Network connectivity test
+curl -w "Connect: %{time_connect}s TTFB: %{time_starttransfer}s Total: %{time_total}s\n" -o /dev/null -s http://$(terraform output -raw alb_dns_name)
 ```
 
 
+# License
+```bash
+This project is licensed under the MIT License - see the LICENSE file for details.
 
-
+# Authors
+Owner : NTSEZE VOUFFO NELVIS
+Role	Responsibilities
+Solutions Architect	Architecture design, security compliance, system diagrams, trade-off analysis
+Cloud/DevOps Engineer	Infrastructure automation, CI/CD, deployment, monitoring setup
